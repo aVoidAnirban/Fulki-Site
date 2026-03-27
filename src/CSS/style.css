@@ -128,7 +128,7 @@ img {
 }
 
 main {
-  min-height: clamp(420px, 75vh, 700px);
+  min-height: calc(100vh - 64px);
   display: grid;
   place-items: center;
   text-align: center;
@@ -358,7 +358,7 @@ footer {
   }
 
   main {
-    min-height: 65vh;
+    min-height: auto;
     padding: 76px 14px;
   }
 
