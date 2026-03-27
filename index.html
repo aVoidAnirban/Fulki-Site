@@ -10,13 +10,21 @@
 </head>
 
 <body>
-  <header>
+  <header class="site-header">
     <div class="logo">
-      <img src="image/logo.png" alt="Fulki Logo" />
-      <span>Fulki</span>
+      <a href="#home" class="logo-link">
+        <img src="image/logo.png" alt="Fulki Logo" />
+        <span>Fulki</span>
+      </a>
     </div>
-    <nav>
-      <ul>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="primary-nav"
+      aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="primary-nav">
+      <ul class="nav-list">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -29,8 +37,8 @@
     <div class="hero-text">
       <h1>FULKI</h1>
       <h2>
-        A place of <span class="">Creativity</span><br />
-        and <span class="">Knowledge</span>
+        A place of <span class="glow1">Creativity</span><br />
+        and <span class="glow2">Knowledge</span>
       </h2>
     </div>
   </main>
@@ -54,9 +62,11 @@
   <section id="contact">
     <h1>Connect with Us</h1>
     <div class="social-links">
-      <a href="https://www.facebook.com/fulki.org.bd" target="_blank" class="social-icon facebook">Facebook</a>
-      <a href="https://www.youtube.com/channel/UCN9yiMZ-DM5S77JMaBpcUOg" target="_blank" class="social-icon youtube">YouTube</a>
-      <a href="https://www.fulki.org.bd" target="_blank" class="social-icon website">Website</a>
+      <a href="https://www.facebook.com/fulki.org.bd" target="_blank" rel="noopener noreferrer"
+        class="social-icon facebook">Facebook</a>
+      <a href="https://www.youtube.com/channel/UCN9yiMZ-DM5S77JMaBpcUOg" target="_blank" rel="noopener noreferrer"
+        class="social-icon youtube">YouTube</a>
+      <a href="https://www.fulki.org.bd" target="_blank" rel="noopener noreferrer" class="social-icon website">Website</a>
     </div>
   </section>
 
@@ -64,11 +74,11 @@
   <section id="gallery">
     <h1>Gallery</h1>
     <div class="gallery-grid">
-      <a href="https://fulki.org.bd/page.php?s=sahajpath" target="_blank"><img src="image/sahajpath.png"
+      <a href="https://fulki.org.bd/page.php?s=sahajpath" target="_blank" rel="noopener noreferrer"><img src="image/sahajpath.png"
           alt="Gallery Image 1" /> </a>
-      <a href="https://fulki.org.bd/page.php?s=sonartari" target="_blank"><img src="image/sonartari.png"
+      <a href="https://fulki.org.bd/page.php?s=sonartari" target="_blank" rel="noopener noreferrer"><img src="image/sonartari.png"
           alt="Gallery Image 2" /></a>
-      <a href="https://fulki.org.bd/page.php?s=iecp" target="_blank"><img src="image/iecp.png"
+      <a href="https://fulki.org.bd/page.php?s=iecp" target="_blank" rel="noopener noreferrer"><img src="image/iecp.png"
           alt="Gallery Image 3" /></a>
     </div>
   </section>
@@ -76,6 +86,28 @@
   <footer>
     <p>&copy; 2025 Fulki Sahajpath Bidyaloy | Built with ❤️ by students</p>
   </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const primaryNav = document.querySelector("#primary-nav");
+    const navLinks = document.querySelectorAll("#primary-nav a");
+
+    if (menuToggle && primaryNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = primaryNav.classList.toggle("is-open");
+        menuToggle.classList.toggle("is-open", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          primaryNav.classList.remove("is-open");
+          menuToggle.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+  </script>
 </body>
 
 </html>
